@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Инструкция для сотрудников — Копировальный центр</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface2: #f0f2f6;
+      --border: #dde1ea;
+      --text: #1a1d27;
+      --muted: #6b7280;
+      --radius: 14px;
+
+      --red:    #dc2626;
+      --red-bg: #fff1f1;
+      --red-br: #fecaca;
+
+      --blue:    #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-br: #bfdbfe;
+
+      --green:    #16a34a;
+      --green-bg: #f0fdf4;
+      --green-br: #bbf7d0;
+
+      --yellow:    #b45309;
+      --yellow-bg: #fffbeb;
+      --yellow-br: #fde68a;
+
+      --red-pill-bg:    #fee2e2;
+      --blue-pill-bg:   #dbeafe;
+      --green-pill-bg:  #dcfce7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    /* ── HEADER ─────────────────────────────── */
+    .header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 28px 20px 22px;
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 12px;
+      color: #065f46;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .header h1 { font-size: 22px; font-weight: 800; line-height: 1.3; margin-bottom: 4px; color: var(--text); }
+    .header p  { color: var(--muted); font-size: 14px; }
+
+    /* ── SECTION LABEL ───────────────────────── */
+    .section-label {
+      margin: 22px 16px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ── QUICK GRID ──────────────────────────── */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 16px 0;
+    }
+    .quick-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      -webkit-tap-highlight-color: transparent;
+      transition: box-shadow 0.15s;
+    }
+    .quick-card:active { box-shadow: 0 0 0 2px #93c5fd; }
+    .quick-card .qc-icon  { font-size: 22px; }
+    .quick-card .qc-label { font-size: 13px; font-weight: 700; line-height: 1.3; }
+    .quick-card .qc-sub   { font-size: 11px; color: var(--muted); }
+
+    /* ── DEVICE BLOCK ────────────────────────── */
+    .device-block { margin: 0 16px 24px; }
+
+    .device-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      border: 1.5px solid transparent;
+    }
+    .d1 .device-header { background: #fff5f5; border-color: #fecaca; }
+    .d2 .device-header { background: #eff6ff; border-color: #bfdbfe; }
+    .d3 .device-header { background: #f0fdf4; border-color: #bbf7d0; }
+
+    .device-icon {
+      width: 46px; height: 46px;
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .d1 .device-icon { background: #fee2e2; }
+    .d2 .device-icon { background: #dbeafe; }
+    .d3 .device-icon { background: #dcfce7; }
+
+    .device-tag {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 2px;
+    }
+    .d1 .device-tag { color: #b91c1c; }
+    .d2 .device-tag { color: #1d4ed8; }
+    .d3 .device-tag { color: #15803d; }
+
+    .device-name { font-size: 16px; font-weight: 800; line-height: 1.2; color: var(--text); }
+    .device-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* ── ACCORDION ───────────────────────────── */
+    .acc-wrap {
+      border: 1.5px solid var(--border);
+      border-top: none;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .acc-wrap:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+
+    .acc-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      text-align: left;
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.12s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .acc-btn:first-child { border-top: none; }
+    .acc-btn:active { background: var(--surface2); }
+
+    .acc-badge {
+      width: 24px; height: 24px;
+      border-radius: 7px;
+      background: var(--surface2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; color: var(--muted);
+      flex-shrink: 0;
+    }
+    .acc-chevron { margin-left: auto; color: var(--muted); font-size: 13px; transition: transform 0.25s; }
+    .acc-btn.open .acc-chevron { transform: rotate(180deg); }
+
+    .acc-body { display: none; padding: 4px 16px 16px; border-top: 1px solid var(--border); background: #fff; }
+    .acc-body.open { display: block; }
+
+    /* ── STEPS ───────────────────────────────── */
+    .steps { list-style: none; margin: 12px 0; }
+    .steps li { display: flex; gap: 12px; margin-bottom: 13px; align-items: flex-start; }
+
+    .step-num {
+      width: 26px; height: 26px; min-width: 26px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .d1 .step-num { background: #fee2e2; color: #b91c1c; }
+    .d2 .step-num { background: #dbeafe; color: #1d4ed8; }
+    .d3 .step-num { background: #dcfce7; color: #15803d; }
+
+    .step-text { font-size: 15px; line-height: 1.65; color: var(--text); }
+    .step-text strong { color: #111827; }
+    .step-text code {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-size: 13px;
+      font-family: monospace;
+      color: #1d4ed8;
+    }
+
+    /* ── CALLOUTS ────────────────────────────── */
+    .tip {
+      background: var(--green-bg);
+      border: 1px solid var(--green-br);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 14px;
+      color: #14532d;
+      line-height: 1.55;
+    }
+    .warn {
+      background: var(--yellow-bg);
+      border: 1px solid var(--yellow-br);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 14px;
+      color: #78350f;
+      line-height: 1.55;
+    }
+    .danger {
+      background: var(--red-bg);
+      border: 1px solid var(--red-br);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 14px;
+      color: #7f1d1d;
+      line-height: 1.55;
+    }
+
+    /* ── SUBHEADING ──────────────────────────── */
+    .sub-h {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 16px 0 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── PARAM TABLE ─────────────────────────── */
+    .param-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+    .param-table tr { border-bottom: 1px solid var(--border); }
+    .param-table tr:last-child { border-bottom: none; }
+    .param-table td { padding: 9px 0; vertical-align: top; }
+    .param-table td:first-child { color: var(--muted); padding-right: 12px; width: 42%; }
+    .param-table td:last-child  { color: var(--text); font-weight: 600; }
+
+    /* ── ERROR ITEMS ─────────────────────────── */
+    .err-item {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 8px 0;
+    }
+    .err-title { font-size: 14px; font-weight: 700; color: #dc2626; margin-bottom: 4px; }
+    .err-fix   { font-size: 14px; color: #15803d; line-height: 1.5; }
+
+    /* ── SIZES GRID ──────────────────────────── */
+    .sizes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .size-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .size-val  { font-size: 17px; font-weight: 800; color: #15803d; line-height: 1; margin-bottom: 4px; }
+    .size-name { font-size: 11px; color: var(--muted); line-height: 1.3; }
+
+    /* ── QUICK REF ───────────────────────────── */
+    .qref {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      margin: 0 16px 24px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .qref-title {
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .qref-row {
+      display: flex;
+      align-items: center;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      gap: 10px;
+    }
+    .qref-row:last-child { border-bottom: none; }
+    .qref-key { color: var(--muted); flex: 1; }
+    .qref-val { font-weight: 700; text-align: right; }
+
+    /* ── PILLS ───────────────────────────────── */
+    .pill {
+      display: inline-block;
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-blue  { background: var(--blue-pill-bg);  color: #1e40af; }
+    .pill-green { background: var(--green-pill-bg); color: #166534; }
+    .pill-red   { background: var(--red-pill-bg);   color: #991b1b; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">📋 Для сотрудников</div>
+  <h1>Рабочая инструкция</h1>
+  <p>Копировальный центр · 3 устройства · касса PayKeeper · всё в одном месте</p>
+</div>
+
+<!-- QUICK ACTIONS -->
+<div class="section-label">Быстрый переход</div>
+<div class="quick-grid">
+
+  <a class="quick-card" href="#kyocera">
+    <span class="qc-icon">🖨️</span>
+    <span class="qc-label">Kyocera</span>
+    <span class="qc-sub">Копир · Скан · Печать</span>
+  </a>
+  <a class="quick-card" href="#epson">
+    <span class="qc-icon">🖼️</span>
+    <span class="qc-label">Epson L8050</span>
+    <span class="qc-sub">Фотопечать</span>
+  </a>
+  <a class="quick-card" href="#paykeeper">
+    <span class="qc-icon">💳</span>
+    <span class="qc-label">PayKeeper</span>
+    <span class="qc-sub">Касса · Продажи · Возврат</span>
+  </a>
+
+</div>
+<!-- ===================== KYOCERA ===================== -->
+<div class="section-label" id="kyocera">🖨️ Устройство 2 — МФУ</div>
+<div class="device-block d2">
+  <div class="device-header">
+    <div class="device-icon">🖨️</div>
+    <div class="device-meta">
+      <div class="device-tag">Kyocera ECOSYS MA4000cix</div>
+      <div class="device-name">Копирование · Сканирование · Печать</div>
+      <div class="device-desc">Основное рабочее устройство центра</div>
+    </div>
+  </div>
+
+  <div class="acc-wrap">
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">⏻</span> Включение и пробуждение
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num d2">1</span><span class="step-text">Нажми кнопку питания. Загрузка ~1 минута — <strong>это нормально</strong></span></li>
+        <li><span class="step-num d2">2</span><span class="step-text">Когда появится главное меню — аппарат готов к работе</span></li>
+      </ul>
+      <div class="tip">✅ Оставляй аппарат включённым весь рабочий день. Если экран погас — нажми на него, аппарат проснётся за несколько секунд.</div>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">📄</span> Копирование — один лист
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num d2">1</span><span class="step-text">Открой крышку сканера. Положи документ <strong>лицом вниз</strong>, выровняй по угловой метке</span></li>
+        <li><span class="step-num d2">2</span><span class="step-text">Закрой крышку</span></li>
+        <li><span class="step-num d2">3</span><span class="step-text">На экране нажми <code>Копировать</code></span></li>
+        <li><span class="step-num d2">4</span><span class="step-text">Выставь количество копий</span></li>
+        <li><span class="step-num d2">5</span><span class="step-text">Нажми <code>Start</code></span></li>
+        <li><span class="step-num d2">6</span><span class="step-text"><strong>Забери оригинал со стекла!</strong> Клиенты часто оставляют документы</span></li>
+      </ul>
+    </div>
+
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">🔍</span> Копирование с масштабом
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num d2">1</span><span class="step-text">На экране копирования → <code>Масштаб</code> / <code>Zoom</code></span></li>
+        <li><span class="step-num d2">2</span><span class="step-text">Выбери нужный % или введи вручную → <code>Start</code></span></li>
+      </ul>
+      <table class="param-table">
+        <tr><td>100%</td><td>Оригинальный размер</td></tr>
+        <tr><td>70%</td><td>Уменьшить А4 → А5</td></tr>
+        <tr><td>141%</td><td>Увеличить А5 → А4</td></tr>
+        <tr><td>50%</td><td>Уменьшить вдвое</td></tr>
+      </table>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">📚</span> Копирование нескольких листов (автоподатчик)
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num d2">1</span><span class="step-text">Выровняй стопку листов</span></li>
+        <li><span class="step-num d2">2</span><span class="step-text">Положи в лоток автоподатчика (сверху над стеклом), направляющие — слегка прижимают, <strong>не зажимают</strong></span></li>
+        <li><span class="step-num d2">3</span><span class="step-text">Выставь настройки → <code>Start</code></span></li>
+      </ul>
+      <div class="danger">❌ <strong>Нельзя класть в автоподатчик:</strong> мятые, рваные, скреплённые, ламинированные листы</div>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">💾</span> Сканирование → на USB-флешку
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num d2">1</span><span class="step-text">Вставь флешку в <strong>USB-порт спереди</strong> аппарата</span></li>
+        <li><span class="step-num d2">2</span><span class="step-text">Положи документ на стекло <strong>лицом вниз</strong></span></li>
+        <li><span class="step-num d2">3</span><span class="step-text">На экране: <code>Отправить</code> → <code>Сохранить на USB</code></span></li>
+        <li><span class="step-num d2">4</span><span class="step-text">Выставь настройки (таблица ниже) → <code>Start</code></span></li>
+        <li><span class="step-num d2">5</span><span class="step-text">Дождись подтверждения на экране — <strong>только потом</strong> вытаскивай флешку</span></li>
+      </ul>
+      <table class="param-table" style="margin-top:10px;">
+        <tr><td>Цвет (документы)</td><td>Авто или Ч/Б</td></tr>
+        <tr><td>Цвет (фото/схемы)</td><td>Цветной</td></tr>
+        <tr><td>Разрешение</td><td>300 dpi (документы) / 600 dpi (детали)</td></tr>
+        <tr><td>Формат</td><td>PDF (рекомендуется) или JPG</td></tr>
+      </table>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">📧</span> Сканирование → на email
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num d2">1</span><span class="step-text">Положи документ на стекло <strong>лицом вниз</strong></span></li>
+        <li><span class="step-num d2">2</span><span class="step-text">На экране: <code>Отправить</code> → <code>Email</code></span></li>
+        <li><span class="step-num d2">3</span><span class="step-text"><strong>Попроси клиента продиктовать email медленно</strong> — повтори вслух для проверки</span></li>
+        <li><span class="step-num d2">4</span><span class="step-text">Введи адрес с экранной клавиатуры → <code>Start</code></span></li>
+      </ul>
+      <div class="tip">✅ После отправки попроси клиента проверить почту — иногда письмо попадает в спам</div>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">🖥️</span> Печать с компьютера
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num d2">1</span><span class="step-text">Открой файл (Word, PDF, картинка) → нажми <code>Ctrl+P</code></span></li>
+        <li><span class="step-num d2">2</span><span class="step-text">Выбери принтер <strong>Kyocera MA4000cix</strong></span></li>
+        <li><span class="step-num d2">3</span><span class="step-text">Укажи количество копий, ориентацию, двустороннюю печать при необходимости</span></li>
+        <li><span class="step-num d2">4</span><span class="step-text">Нажми <code>Печать</code></span></li>
+      </ul>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">🔌</span> Печать с USB-флешки
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num d2">1</span><span class="step-text">Вставь флешку в USB-порт спереди</span></li>
+        <li><span class="step-num d2">2</span><span class="step-text">На экране: <code>Печать с USB</code></span></li>
+        <li><span class="step-num d2">3</span><span class="step-text">Выбери файл, укажи количество копий → <code>Start</code></span></li>
+      </ul>
+      <div class="warn">⚠️ Поддерживаются только <strong>PDF и JPEG</strong>. Файлы Word (.docx) сначала конвертируй в PDF</div>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">🔧</span> Замятие бумаги
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num d2">1</span><span class="step-text">На экране появится схема — <strong>красным отмечено место замятия</strong></span></li>
+        <li><span class="step-num d2">2</span><span class="step-text">Открой нужную крышку (помечены буквами/цифрами как на схеме)</span></li>
+        <li><span class="step-num d2">3</span><span class="step-text">Вытащи бумагу <strong>плавно двумя руками</strong> — не рви</span></li>
+        <li><span class="step-num d2">4</span><span class="step-text">Закрой все крышки — аппарат готов к работе</span></li>
+      </ul>
+      <div class="danger">❌ Не тяни силой. Если не идёт — открой другую крышку, вытащи с другой стороны</div>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">🖤</span> Проверка уровня тонера
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num d2">1</span><span class="step-text">На экране: <code>Меню</code> → <code>Состояние</code> → <code>Расходные материалы</code></span></li>
+        <li><span class="step-num d2">2</span><span class="step-text">Смотри уровень по каждому цвету: чёрный, голубой, пурпурный, жёлтый</span></li>
+      </ul>
+      <div class="warn">⚠️ Уровень ниже 20% — <strong>закажи тонер заранее</strong>. Замену делай сам по инструкции в руководстве к аппарату</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== EPSON ===================== -->
+<div class="section-label" id="epson">🖼️ Устройство 3 — Фотопринтер</div>
+<div class="device-block d3">
+  <div class="device-header">
+    <div class="device-icon">🖼️</div>
+    <div class="device-meta">
+      <div class="device-tag">Epson EcoTank L8050</div>
+      <div class="device-name">Фотопечать на документы</div>
+      <div class="device-desc">Глянцевая фотобумага · Высокое качество</div>
+    </div>
+  </div>
+
+  <div class="acc-wrap">
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">📋</span> Загрузка фотобумаги
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <div class="danger">❌ <strong>Главное правило:</strong> печатать только на глянцевой (блестящей) стороне бумаги!</div>
+      <ul class="steps">
+        <li><span class="step-num d3">1</span><span class="step-text">Определи лицевую сторону: посмотри на свет — <strong>блестит = лицевая</strong></span></li>
+        <li><span class="step-num d3">2</span><span class="step-text">Вставь в <strong>задний лоток</strong> глянцевой стороной к себе (к лицевой стороне принтера)</span></li>
+        <li><span class="step-num d3">3</span><span class="step-text">Подведи направляющие по ширине бумаги</span></li>
+        <li><span class="step-num d3">4</span><span class="step-text">Выдвини <strong>передний лоток</strong> — иначе фото упадёт!</span></li>
+      </ul>
+      <div class="tip">✅ Максимум 20 листов А4 за раз. Для плотной бумаги — по 5–10 листов</div>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">🖨️</span> Печать фото — пошагово
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num d3">1</span><span class="step-text">Открой файл с фото → нажми <code>Ctrl+P</code></span></li>
+        <li><span class="step-num d3">2</span><span class="step-text">Выбери принтер <strong>Epson L8050</strong></span></li>
+        <li><span class="step-num d3">3</span><span class="step-text">Нажми <code>Свойства</code> — <strong>обязательно проверь параметры!</strong></span></li>
+        <li><span class="step-num d3">4</span><span class="step-text">Нажми <code>ОК</code> → <code>Печать</code></span></li>
+        <li><span class="step-num d3">5</span><span class="step-text">Готовое фото бери <strong>за края</strong> — дай подсохнуть 30 секунд</span></li>
+      </ul>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">⚙️</span> Настройки печати (обязательно!)
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <div class="danger">❌ <strong>Неверный тип носителя = испорченная печать.</strong> Проверяй перед каждым заданием!</div>
+      <table class="param-table" style="margin-top:12px;">
+        <tr><td>Глянцевая бумага</td><td><span class="pill pill-green">Epson Premium Glossy</span></td></tr>
+        <tr><td>Матовая бумага</td><td><span class="pill pill-blue">Epson Matte</span></td></tr>
+        <tr><td>Качество</td><td>Фото / Наилучшее</td></tr>
+        <tr><td>Размер бумаги</td><td>А4 или 10×15 см</td></tr>
+        <tr><td>Ориентация</td><td>По содержимому</td></tr>
+      </table>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">✂️</span> Нарезка фото
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <div class="sub-h">Резаком (рекомендуется)</div>
+      <ul class="steps">
+        <li><span class="step-num d3">1</span><span class="step-text">Положи лист, выровняй по разметке, прижми</span></li>
+        <li><span class="step-num d3">2</span><span class="step-text">Веди резак <strong>одним уверенным движением</strong> — не пили</span></li>
+      </ul>
+      <div class="sub-h">Ножницами</div>
+      <ul class="steps">
+        <li><span class="step-num d3">1</span><span class="step-text">Разметь линии с помощью линейки</span></li>
+        <li><span class="step-num d3">2</span><span class="step-text">Режь медленно и аккуратно</span></li>
+      </ul>
+    </div>
+
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">🔧</span> Полосы на фото — прочистка головки
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num d3">1</span><span class="step-text">Иконка Epson в трее ПК → правая кнопка → <code>Обслуживание принтера</code></span></li>
+        <li><span class="step-num d3">2</span><span class="step-text">Нажми <code>Прочистка головки</code> → подтверди. Займёт 2–3 минуты</span></li>
+        <li><span class="step-num d3">3</span><span class="step-text">После: нажми <code>Проверка дюз</code> — распечатается тестовый лист</span></li>
+        <li><span class="step-num d3">4</span><span class="step-text">Линии ровные — готово. Нет — повтори прочистку</span></li>
+      </ul>
+      <div class="warn">⚠️ Прочистка тратит чернила — делай только при полосах на печати</div>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge">⚠</span> Типичные ошибки
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <div class="err-item">
+        <div class="err-title">❌ Чернила смазываются / не держатся</div>
+        <div class="err-fix">→ Перепутана сторона бумаги. Вставь глянцевой стороной к принтеру.</div>
+      </div>
+      <div class="err-item">
+        <div class="err-title">❌ Неверные цвета на фото</div>
+        <div class="err-fix">→ Неправильный тип носителя в настройках. Проверь и исправь.</div>
+      </div>
+      <div class="err-item">
+        <div class="err-title">❌ Отпечатки пальцев на фото</div>
+        <div class="err-fix">→ Взял фото сразу после печати. Жди 30 секунд, бери только за края.</div>
+      </div>
+      <div class="err-item">
+        <div class="err-title">❌ Фото упало / помялось</div>
+        <div class="err-fix">→ Не был выдвинут передний лоток. Всегда выдвигай перед печатью.</div>
+      </div>
+      <div class="err-item">
+        <div class="err-title">❌ Полосы на распечатке</div>
+        <div class="err-fix">→ Засорена головка. Запусти прочистку через программу Epson на ПК.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== PAYKEEPER ===================== -->
+<div class="section-label" id="paykeeper">💳 Касса — PayKeeper</div>
+<div class="device-block d4">
+  <div class="device-header" style="background:#fffbeb;border-color:#fde68a;border-radius:14px 14px 0 0;border-width:1.5px;">
+    <div class="device-icon" style="background:#fef3c7;">💳</div>
+    <div class="device-meta">
+      <div class="device-tag" style="color:#92400e;">PayKeeper 3-в-1</div>
+      <div class="device-name">Касса · Продажи · Возврат</div>
+      <div class="device-desc">Приложение PayKeeper · Unitodi K10-F</div>
+    </div>
+  </div>
+
+  <div class="acc-wrap">
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge" style="background:#fef3c7;color:#92400e;">!</span> Важно перед началом работы
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <div class="danger">❌ <strong>На устройстве всегда должно быть запущено приложение Unitodi K10-F</strong> в фоновом режиме. Оно отвечает за печать чеков. <strong>Не закрывай его!</strong></div>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge" style="background:#fef3c7;color:#92400e;">1</span> Открытие смены
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">1</span><span class="step-text">Включи кассу <strong>маленькой кнопкой на корпусе</strong></span></li>
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">2</span><span class="step-text">Зайди в приложение <strong>PayKeeper</strong>, выбери свой профиль и введи <strong>четырёхзначный пин-код</strong></span></li>
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">3</span><span class="step-text">На главном экране нажми зелёную кнопку <strong>«Открыть смену»</strong></span></li>
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">4</span><span class="step-text">Касса распечатает чек об открытии — с этого момента пошёл отсчёт времени</span></li>
+      </ul>
+      <div class="warn">⚠️ <strong>Смена не должна длиться больше 24 часов!</strong> Если забыл закрыть вечером — утром сначала закрой старую смену, и только потом открывай новую.</div>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge" style="background:#fef3c7;color:#92400e;">2</span> Обычная продажа из каталога
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">1</span><span class="step-text">Нажми кнопку <strong>«Продажа из каталога»</strong></span></li>
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">2</span><span class="step-text">Выбери нужные товары или услуги из списка. Кнопками <strong>«+» и «–»</strong> регулируй количество</span></li>
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">3</span><span class="step-text">Когда корзина готова — нажми на <strong>итоговую сумму</strong> внизу экрана</span></li>
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">4</span><span class="step-text">Выбери способ оплаты (см. ниже) и проведи платёж</span></li>
+      </ul>
+      <div class="sub-h">Способы оплаты</div>
+      <div class="err-item" style="border-color:#e5e7eb;">
+        <div class="err-title" style="color:#1d4ed8;">💳 Картой</div>
+        <div class="err-fix" style="color:#374151;">Приложи карту клиента сверху — прямо к логотипу Альфа-Банка, либо вставь в правый боковой разъём.</div>
+      </div>
+      <div class="err-item" style="border-color:#e5e7eb;">
+        <div class="err-title" style="color:#15803d;">💵 Наличными</div>
+        <div class="err-fix" style="color:#374151;">Введи сумму, которую дал клиент — касса сама рассчитает сдачу.</div>
+      </div>
+      <div class="err-item" style="border-color:#e5e7eb;">
+        <div class="err-title" style="color:#7c3aed;">📱 Через СБП</div>
+        <div class="err-fix" style="color:#374151;">На экране появится QR-код. Клиент сканирует его телефоном и оплачивает.</div>
+      </div>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge" style="background:#fef3c7;color:#92400e;">3</span> Свободная продажа (важно!)
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <p style="font-size:14px;color:var(--muted);margin:8px 0;">Если нужной позиции нет в каталоге</p>
+      <ul class="steps">
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">1</span><span class="step-text">Нажми <strong>«Свободная продажа»</strong></span></li>
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">2</span><span class="step-text">В поле названия по умолчанию написано слово <strong>«Тест»</strong> — <strong>обязательно сотри его</strong> и напиши реальное название услуги или товара</span></li>
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">3</span><span class="step-text">Напиши цену и количество</span></li>
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">4</span><span class="step-text">Проведи оплату как обычно</span></li>
+      </ul>
+      <div class="danger">❌ <strong>Слово «Тест» в названии — это критическая ошибка!</strong> Эти данные отправляются напрямую в налоговую. Всегда пиши реальное название.</div>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge" style="background:#fef3c7;color:#92400e;">4</span> Оформление возврата
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">1</span><span class="step-text">На главном экране зайди в раздел <strong>«История операций»</strong></span></li>
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">2</span><span class="step-text">Найди нужный чек (касса хранит историю за последние <strong>30 дней</strong>) и нажми на него</span></li>
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">3</span><span class="step-text">Нажми кнопку <strong>«Возврат»</strong>, выбери позиции и подтверди операцию</span></li>
+      </ul>
+    </div>
+
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-badge" style="background:#fef3c7;color:#92400e;">5</span> Закрытие смены
+      <span class="acc-chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <ul class="steps">
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">1</span><span class="step-text">Нажми на зелёную плашку <strong>«Смена открыта»</strong> вверху экрана</span></li>
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">2</span><span class="step-text">Чтобы просто проверить выручку без закрытия — нажми <strong>«Промежуточный отчёт»</strong>. Можно снимать сколько угодно раз</span></li>
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">3</span><span class="step-text">Для полного закрытия — нажми <strong>«Закрыть смену»</strong>. Касса распечатает Z-отчёт с итогами дня</span></li>
+        <li><span class="step-num" style="background:#fef3c7;color:#92400e;">4</span><span class="step-text">После закрытия выключи устройство кнопкой питания. <strong>Выходить из профиля в приложении не нужно</strong></span></li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ЗОЛОТЫЕ ПРАВИЛА -->
+<div class="section-label">⭐ Золотые правила</div>
+<div class="qref" style="margin-bottom:24px;">
+  <div class="qref-row"><span style="font-size:18px;">🕊️</span><span style="font-size:14px;line-height:1.5;color:var(--text);">Не знаешь как делать — <strong>не угадывай</strong>. Поищи в этой инструкции или попробуй ещё раз по шагам</span></div>
+  <div class="qref-row"><span style="font-size:18px;">🖨️</span><span style="font-size:14px;line-height:1.5;color:var(--text);">При замятии — <strong>аккуратно, двумя руками</strong>, без усилий</span></div>
+  <div class="qref-row"><span style="font-size:18px;">🎨</span><span style="font-size:14px;line-height:1.5;color:var(--text);">Всегда проверяй <strong>тип бумаги</strong> в настройках Epson перед каждой печатью</span></div>
+  <div class="qref-row"><span style="font-size:18px;">🖋️</span><span style="font-size:14px;line-height:1.5;color:var(--text);">Повторяй email клиента <strong>вслух</strong> перед отправкой скана</span></div>
+  <div class="qref-row"><span style="font-size:18px;">🔋</span><span style="font-size:14px;line-height:1.5;color:var(--text);">Kyocera не выключай в течение рабочего дня — пусть спит, это нормально</span></div>
+</div>
+
+<script>
+  function tog(btn) {
+    btn.classList.toggle('open');
+    btn.nextElementSibling.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
